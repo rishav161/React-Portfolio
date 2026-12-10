@@ -17,8 +17,8 @@ Run `npm run build` for the production output in `dist/`. Vercel can use the exi
 - Searchable personal projects and animated category filtering.
 - Quick navigation: Ctrl/Cmd+K, or the command button in the header.
 - Light-only cobalt/ink visual identity, responsive mobile navigation, and keyboard focus styles.
-- Original SVG developer workbench with floating elements, pointer response, an interface/API switch, and pause control. Respects reduced motion.
-- Experience organized by problem, contribution and tools, with product names omitted.
+- Original procedural 3D character built with Three.js: sculpted hair, glasses, a hoodie, laptop, floating seat, flowing instanced bead streams, cursor tracking and a wave interaction. The 3D engine loads separately; a drawn workbench is the fallback if WebGL is unavailable. Reduced motion starts the scene paused, with an explicit Play animation control. Rendering stops when offscreen or the browser tab is hidden.
+- Experience uses explicit What I built / The problem it addressed / Technologies used sections, with product names omitted.
 - Project notebook with screenshots, overview, tools and source/demo links.
 - Live component playground with color, corner radius, layout, save/reset controls and CSS preview.
 - “Ask Rishav” portfolio guide with suggested questions, project lookup and grounded answers. This is a local, rule-based guide, not a generative AI service. It needs no API key and sends no chat data to a server. Unknown questions direct visitors to contact Rishav.
