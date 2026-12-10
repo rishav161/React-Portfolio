@@ -1,5 +1,5 @@
-import { useContext, useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { useCallback, useContext, useEffect, useRef, useState } from "react";
+import { motion, useInView } from "framer-motion";
 import { FiArrowRight, FiCheck, FiPlay } from "react-icons/fi";
 import { PortfolioMotion } from "./PortfolioMotion";
 
@@ -15,6 +15,8 @@ export default function StackFlow() {
   const [step, setStep] = useState(-1);
   const [running, setRunning] = useState(false);
   const timers = useRef([]);
+  const host = useRef(null);
+  const visible = useInView(host, { amount: 0.6 });
   const clear = () => {
     timers.current.forEach(clearTimeout);
     timers.current = [];
@@ -27,7 +29,7 @@ export default function StackFlow() {
       setStep((previous) => (previous >= 0 ? steps.length : previous));
     }
   }, [enabled]);
-  function run() {
+  const run = useCallback(() => {
     clear();
     if (!enabled) {
       setStep(steps.length);
@@ -42,9 +44,18 @@ export default function StackFlow() {
           if (i === steps.length) setRunning(false);
         }, i * 550),
       );
-  }
+  }, [enabled]);
+  useEffect(() => {
+    if (visible && enabled) run();
+    else {
+      clear();
+      setRunning(false);
+      setStep(-1);
+    }
+    return clear;
+  }, [visible, enabled, run]);
   return (
-    <div className="stack-flow">
+    <div className="stack-flow" ref={host}>
       <div className="flow-heading">
         <div>
           <span className="eyebrow">HOW THE PIECES CONNECT</span>

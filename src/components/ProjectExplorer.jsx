@@ -30,7 +30,8 @@ export default function ProjectExplorer() {
           <motion.button
             initial={enabled ? { opacity: 0, y: 24 } : false}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
+            animate={!enabled ? { opacity: 1, y: 0 } : undefined}
+            viewport={{ once: false, amount: 0.25 }}
             transition={{ duration: 0.45, delay: i * 0.08 }}
             whileTap={enabled ? { scale: 0.97 } : undefined}
             key={project.key}

@@ -1,4 +1,6 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
+import { PortfolioMotion } from "./PortfolioMotion";
+import SectionSketch from "./SectionSketch";
 import {
   FaLinkedin,
   FaGithubSquare,
@@ -11,6 +13,14 @@ import {
 import { motion, AnimatePresence } from "framer-motion";
 
 const Contact = () => {
+  const { enabled } = useContext(PortfolioMotion);
+  const reveal = {
+    initial: enabled ? { opacity: 0, y: 30 } : false,
+    animate: enabled ? undefined : { opacity: 1, y: 0 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: false, amount: 0.15 },
+    transition: { duration: 0.6 },
+  };
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -148,17 +158,14 @@ const Contact = () => {
   return (
     <section className="contact" id="contact">
       <div className="container">
-        <div
-          className="section-header"
-          data-aos="fade-up"
-          data-aos-duration="1000"
-        >
+        <motion.div className="section-header" {...reveal}>
           <h2>Let’s build something meaningful.</h2>
+          <SectionSketch kind="systems" />
           <p>
-            I'm always open to discussing new opportunities, interesting
+            I’m always open to discussing new opportunities, interesting
             projects, or just having a chat about technology
           </p>
-        </div>
+        </motion.div>
 
         <div className="contact-content">
           {/* Contact Form */}
@@ -166,9 +173,7 @@ const Contact = () => {
             className="contact-form-container"
             data-aos="fade-up"
             data-aos-duration="1000"
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+            {...reveal}
           >
             <h3>Send Me a Message</h3>
             <form onSubmit={handleSubmit} className="contact-form">
@@ -264,8 +269,12 @@ const Contact = () => {
                 type="submit"
                 className="btn btn-primary submit-btn"
                 disabled={isSubmitting}
-                whileHover={{ scale: isSubmitting ? 1 : 1.05 }}
-                whileTap={{ scale: isSubmitting ? 1 : 0.95 }}
+                whileHover={
+                  enabled ? { scale: isSubmitting ? 1 : 1.03 } : undefined
+                }
+                whileTap={
+                  enabled ? { scale: isSubmitting ? 1 : 0.97 } : undefined
+                }
               >
                 {isSubmitting ? (
                   <>
@@ -292,7 +301,7 @@ const Contact = () => {
                   >
                     <FaCheckCircle />
                     <span>
-                      Message sent successfully! I'll get back to you soon.
+                      Message sent successfully! I’ll get back to you soon.
                     </span>
                   </motion.div>
                 )}
@@ -328,12 +337,9 @@ const Contact = () => {
               <motion.div
                 key={item.title}
                 className="contact-item"
-                whileHover={{ y: -4, scale: 1.02 }}
-                transition={{ duration: 0.2 }}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                style={{ transitionDelay: `${index * 0.1}s` }}
+                {...reveal}
+                whileHover={enabled ? { y: -4 } : undefined}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
               >
                 <div className="contact-icon-wrapper">
                   <item.icon />
@@ -409,7 +415,7 @@ const Contact = () => {
           data-aos-duration="1000"
           data-aos-delay="400"
         >
-          <h3>Let's Work Together</h3>
+          <h3>Let’s Work Together</h3>
           <p>
             Have a project or opportunity in mind? Let’s talk about what you’re
             building and how I can contribute.

@@ -2,6 +2,7 @@ import { useContext, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { PortfolioMotion } from "./PortfolioMotion";
 import { FiRotateCcw, FiCode } from "react-icons/fi";
+import SectionSketch from "./SectionSketch";
 
 export default function Playground() {
   const { enabled } = useContext(PortfolioMotion);
@@ -19,19 +20,34 @@ export default function Playground() {
   };
   return (
     <section id="playground" className="section shell playground-section">
-      <div className="section-heading">
+      <motion.div
+        className="section-heading"
+        initial={enabled ? { opacity: 0, y: 30 } : false}
+        animate={!enabled ? { opacity: 1, y: 0 } : undefined}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: false, amount: 0.3 }}
+        transition={{ duration: 0.6 }}
+      >
         <div>
           <p className="eyebrow">LESS SCROLLING. MORE TINKERING.</p>
           <h2>
             A tiny <span>playground.</span>
           </h2>
+          <SectionSketch kind="skills" />
         </div>
         <p>
           A few controls, one component. Change the details and see how a little
           design decision changes the whole feel.
         </p>
-      </div>
-      <div className="playground-panel">
+      </motion.div>
+      <motion.div
+        className="playground-panel"
+        initial={enabled ? { opacity: 0, y: 36 } : false}
+        animate={!enabled ? { opacity: 1, y: 0 } : undefined}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: false, amount: 0.15 }}
+        transition={{ duration: 0.65 }}
+      >
         <div className="playground-controls">
           <span className="small-label">MAKE IT YOURS</span>
           <fieldset>
@@ -117,7 +133,7 @@ export default function Playground() {
               : "Live preview · go ahead, change something"}
           </span>
         </div>
-      </div>
+      </motion.div>
       <button
         className="text-control code-toggle"
         aria-expanded={code}
