@@ -1,8 +1,11 @@
-import { useRef, useState } from "react";
+import { useContext, useRef, useState } from "react";
 import { FiX, FiArrowUpRight, FiGithub } from "react-icons/fi";
+import { AnimatePresence, motion } from "framer-motion";
+import { PortfolioMotion } from "./PortfolioMotion";
 import projects from "./data/projects.json";
 
 export default function ProjectExplorer() {
+  const { enabled } = useContext(PortfolioMotion);
   const dialog = useRef(null);
   const [index, setIndex] = useState(0);
   const [tab, setTab] = useState("Overview");
@@ -23,8 +26,13 @@ export default function ProjectExplorer() {
         <a href="#project">All projects ↗</a>
       </div>
       <div className="preview-rail">
-        {pictured.map((project) => (
-          <button
+        {pictured.map((project, i) => (
+          <motion.button
+            initial={enabled ? { opacity: 0, y: 24 } : false}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.45, delay: i * 0.08 }}
+            whileTap={enabled ? { scale: 0.97 } : undefined}
             key={project.key}
             className="preview-tile"
             onClick={() => open(project)}
@@ -44,7 +52,7 @@ export default function ProjectExplorer() {
             <span>
               {project.title.split(" - ")[0]} <FiArrowUpRight />
             </span>
-          </button>
+          </motion.button>
         ))}
       </div>
       <dialog
@@ -81,33 +89,43 @@ export default function ProjectExplorer() {
             </button>
           ))}
         </div>
-        <div className="project-modal-content">
-          {tab === "Overview" && (
-            <>
-              <h3>What it solves</h3>
-              <p>{p.description}</p>
-              <h3>How it comes together</h3>
-              <p>
-                The implementation combines{" "}
-                {p.technologies.slice(0, 4).join(", ")}. Explore the source for
-                the implementation, or open the live app to try the workflow.
-              </p>
-            </>
-          )}
-          {tab === "Screenshot" && (
-            <img
-              src={`/assets/Images/${p.imageSrc}`}
-              alt={`${p.title} application screenshot`}
-            />
-          )}
-          {tab === "Tools" && (
-            <div className="tags">
-              {p.technologies.map((t) => (
-                <span key={t}>{t}</span>
-              ))}
-            </div>
-          )}
-        </div>
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={tab}
+            className="project-modal-content"
+            initial={enabled ? { opacity: 0, y: 8 } : false}
+            animate={{ opacity: 1, y: 0 }}
+            exit={enabled ? { opacity: 0, y: -5 } : undefined}
+            transition={{ duration: 0.16 }}
+          >
+            {tab === "Overview" && (
+              <>
+                <h3>What it solves</h3>
+                <p>{p.description}</p>
+                <h3>How it comes together</h3>
+                <p>
+                  The implementation combines{" "}
+                  {p.technologies.slice(0, 4).join(", ")}. Explore the source
+                  for the implementation, or open the live app to try the
+                  workflow.
+                </p>
+              </>
+            )}
+            {tab === "Screenshot" && (
+              <img
+                src={`/assets/Images/${p.imageSrc}`}
+                alt={`${p.title} application screenshot`}
+              />
+            )}
+            {tab === "Tools" && (
+              <div className="tags">
+                {p.technologies.map((t) => (
+                  <span key={t}>{t}</span>
+                ))}
+              </div>
+            )}
+          </motion.div>
+        </AnimatePresence>
         <div className="project-links">
           <a href={p.source} target="_blank" rel="noreferrer">
             <FiGithub /> Source code

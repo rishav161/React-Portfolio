@@ -1,7 +1,10 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { PortfolioMotion } from "./PortfolioMotion";
 import { FiRotateCcw, FiCode } from "react-icons/fi";
 
 export default function Playground() {
+  const { enabled } = useContext(PortfolioMotion);
   const [radius, setRadius] = useState(20);
   const [color, setColor] = useState("#2455e6");
   const [layout, setLayout] = useState("stacked");
@@ -81,7 +84,9 @@ export default function Playground() {
           </button>
         </div>
         <div className="playground-stage" style={{ "--play-color": color }}>
-          <div
+          <motion.div
+            layout={enabled}
+            transition={{ type: "spring", stiffness: 260, damping: 26 }}
             className={`demo-card ${layout}`}
             style={{ borderRadius: radius }}
           >
@@ -90,15 +95,22 @@ export default function Playground() {
               <span />
               <span />
             </div>
-            <div className="demo-card-content">
+            <motion.div layout={enabled} className="demo-card-content">
               <span className="small-label">AN IDEA IN MOTION</span>
               <h3>Make room for curiosity.</h3>
               <p>Good interfaces invite you to explore.</p>
-              <button onClick={() => setSaved(!saved)} aria-pressed={saved}>
+              <motion.button
+                whileTap={enabled ? { scale: 0.92 } : undefined}
+                animate={
+                  enabled && saved ? { scale: [1, 1.06, 1] } : { scale: 1 }
+                }
+                onClick={() => setSaved(!saved)}
+                aria-pressed={saved}
+              >
                 {saved ? "Saved to your ideas ✓" : "Save this idea ↗"}
-              </button>
-            </div>
-          </div>
+              </motion.button>
+            </motion.div>
+          </motion.div>
           <span className="playground-live" role="status">
             {saved
               ? "Idea saved for this visit."
@@ -113,11 +125,18 @@ export default function Playground() {
       >
         <FiCode /> {code ? "Hide" : "View"} the CSS
       </button>
-      {code && (
-        <pre className="playground-code">
-          <code>{`.card {\n  border-radius: ${radius}px;\n  --accent: ${color};\n  display: flex;\n  flex-direction: ${layout === "stacked" ? "column" : "row"};\n}`}</code>
-        </pre>
-      )}
+      <AnimatePresence>
+        {code && (
+          <motion.pre
+            initial={enabled ? { opacity: 0, height: 0 } : false}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={enabled ? { opacity: 0, height: 0 } : undefined}
+            className="playground-code"
+          >
+            <code>{`.card {\n  border-radius: ${radius}px;\n  --accent: ${color};\n  display: flex;\n  flex-direction: ${layout === "stacked" ? "column" : "row"};\n}`}</code>
+          </motion.pre>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

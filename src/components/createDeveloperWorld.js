@@ -1,4 +1,5 @@
 import * as T from "three";
+import { wavePose } from "./data/wavePose";
 
 // Original procedural character and motion field. No downloaded models.
 export function createDeveloperWorld(host, onFailure) {
@@ -150,12 +151,57 @@ export function createDeveloperWorld(host, onFailure) {
     [-0.32, 0.73, 0.64],
     [0.14, 0.09, 0.13],
   );
-  const arm = new T.Group();
-  arm.position.set(0.43, 1.2, 0);
-  character.add(arm);
-  limb(arm, "#346ee9", [0, 0, 0], [0.22, -0.38, 0.2], 0.17);
-  limb(arm, "#477cf0", [0.22, -0.38, 0.2], [-0.09, -0.48, 0.56], 0.14);
-  ball(arm, "#f0bd95", [-0.1, -0.45, 0.61], [0.14, 0.09, 0.13]);
+  const shoulder = new T.Vector3(0.43, 1.2, 0);
+  const upperArm = limb(
+    character,
+    "#346ee9",
+    [0.43, 1.2, 0],
+    [0.65, 0.82, 0.2],
+    0.16,
+  );
+  const forearm = limb(
+    character,
+    "#477cf0",
+    [0.65, 0.82, 0.2],
+    [0.34, 0.75, 0.61],
+    0.135,
+  );
+  const elbowJoint = ball(
+    character,
+    "#477cf0",
+    [0.65, 0.82, 0.2],
+    [0.145, 0.145, 0.145],
+  );
+  const palm = new T.Group();
+  character.add(palm);
+  ball(palm, "#f0bd95", [0, 0.07, 0], [0.095, 0.12, 0.055]);
+  for (let i = 0; i < 4; i++) {
+    const x = (i - 1.5) * 0.044;
+    const length = [0.09, 0.14, 0.15, 0.11][i];
+    limb(palm, "#f0bd95", [x, 0.14, 0], [x * 1.18, 0.14 + length, 0], 0.023);
+  }
+  limb(palm, "#efb58d", [-0.075, 0.04, 0], [-0.145, 0.12, 0.012], 0.035);
+  const upAxis = new T.Vector3(0, 1, 0),
+    elbowVector = new T.Vector3(),
+    wristVector = new T.Vector3(),
+    direction = new T.Vector3();
+  const upperLength = Math.hypot(0.22, -0.38, 0.2),
+    foreLength = Math.hypot(-0.31, -0.07, 0.41);
+  function poseArm(pose) {
+    elbowVector.set(...pose.elbow);
+    wristVector.set(...pose.wrist);
+    upperArm.position.copy(shoulder).add(elbowVector).multiplyScalar(0.5);
+    direction.copy(elbowVector).sub(shoulder);
+    upperArm.scale.y = direction.length() / upperLength;
+    upperArm.quaternion.setFromUnitVectors(upAxis, direction.normalize());
+    forearm.position.copy(elbowVector).add(wristVector).multiplyScalar(0.5);
+    direction.copy(wristVector).sub(elbowVector);
+    forearm.scale.y = direction.length() / foreLength;
+    forearm.quaternion.setFromUnitVectors(upAxis, direction.normalize());
+    elbowJoint.position.copy(elbowVector);
+    palm.position.copy(wristVector);
+    palm.rotation.set(pose.palmX, 0, pose.palmZ);
+  }
   const head = new T.Group();
   head.position.set(0, 1.98, 0.04);
   character.add(head);
@@ -271,15 +317,15 @@ export function createDeveloperWorld(host, onFailure) {
   const pointer = { x: 0, y: 0 },
     smooth = { x: 0, y: 0 };
   function draw() {
-    const wave = Math.max(0, 1 - (time - greeting) / 2.6);
+    const pose = wavePose(time - greeting);
+    const wave = pose.lift;
+    poseArm(pose);
     character.position.y = Math.sin(time * 1.35) * 0.07;
     character.rotation.y = -0.16 + smooth.x * 0.16;
     head.rotation.y = smooth.x * 0.23 + Math.sin(time * 0.55) * 0.045;
     head.rotation.x = -smooth.y * 0.1 + Math.sin(time * 0.8) * 0.025;
     torso.scale.y = 0.61 + Math.sin(time * 1.8) * 0.008;
     hand.position.y = 0.73 + Math.sin(time * 7) * 0.009;
-    arm.rotation.z = wave > 0 ? Math.sin(wave * Math.PI) * 2.65 : 0;
-    arm.rotation.x = wave > 0 ? Math.sin(time * 12) * 0.2 * wave : 0;
     eyes.scale.y = time % 5.4 > 5.15 ? 0.12 : 1;
     orb.position.y = 2.65 + Math.sin(time * 1.3) * 0.18;
     ring.position.y = orb.position.y;
@@ -387,9 +433,13 @@ export function createDeveloperWorld(host, onFailure) {
     wave() {
       greeting = time;
       if (!enabled) {
-        arm.rotation.z = 1.5;
+        poseArm(wavePose(1.2));
         renderer.render(scene, camera);
       } else start();
+    },
+    resetWave() {
+      greeting = -10;
+      if (!enabled) draw();
     },
     dispose() {
       disposed = true;

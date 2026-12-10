@@ -1,14 +1,12 @@
-import { useEffect, useRef, useState } from "react";
-import { useReducedMotion } from "framer-motion";
+import { useContext, useEffect, useRef, useState } from "react";
+import { PortfolioMotion } from "./PortfolioMotion";
 import { FiPause, FiPlay } from "react-icons/fi";
 import SceneFallback from "./SceneFallback";
 
 export default function DeveloperScene() {
   const host = useRef(null);
   const world = useRef(null);
-  const reduced = useReducedMotion();
-  const [override, setOverride] = useState(null);
-  const playing = override ?? !reduced;
+  const { enabled: playing, toggle } = useContext(PortfolioMotion);
   const playingRef = useRef(playing);
   const [status, setStatus] = useState("loading");
   const [greeting, setGreeting] = useState(false);
@@ -75,7 +73,7 @@ export default function DeveloperScene() {
       </div>
       {status === "ready" && (
         <div className="world-controls">
-          <button onClick={() => setOverride(!playing)} aria-pressed={playing}>
+          <button onClick={toggle} aria-pressed={playing}>
             {playing ? <FiPause /> : <FiPlay />}
             {playing ? "Pause animation" : "Play animation"}
           </button>
@@ -84,10 +82,10 @@ export default function DeveloperScene() {
               world.current?.wave();
               setGreeting(true);
               clearTimeout(greetingTimer.current);
-              greetingTimer.current = setTimeout(
-                () => setGreeting(false),
-                3200,
-              );
+              greetingTimer.current = setTimeout(() => {
+                setGreeting(false);
+                world.current?.resetWave();
+              }, 3200);
             }}
           >
             Wave hello <span aria-hidden="true">↗</span>
