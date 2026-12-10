@@ -30,7 +30,6 @@ import DeveloperScene from "./components/DeveloperScene";
 import PortfolioChat from "./components/PortfolioChat";
 import Playground from "./components/Playground";
 import ProjectExplorer from "./components/ProjectExplorer";
-import "./interactive.css";
 
 const navigation = [
   ["home", "Home"],
@@ -42,10 +41,10 @@ const navigation = [
 ];
 const products = [
   {
-    name: "Connecting outreach from planning to follow-up",
+    name: "Lead management & outreach workflows",
     tag: "WORKFLOWS & ACCESS CONTROL",
     problem:
-      "Teams need to manage leads, audiences and outreach while keeping each organization's access separate.",
+      "Teams needed to move from saved leads to planned outreach while controlling access to each organization's data.",
     text: "Built lead and campaign workflows, tenant-aware permissions and reporting. Connected saved audiences and forecasting with approval and recovery safeguards.",
     tools: [
       "React",
@@ -57,18 +56,18 @@ const products = [
     ],
   },
   {
-    name: "Making recruitment workflows easier to manage",
+    name: "Recruitment & candidate workflows",
     tag: "RECRUITMENT & PLATFORM FEATURES",
     problem:
-      "Career platforms need connected workflows for candidate documents, assessments, job locations and subscription access.",
+      "Hiring journeys needed to handle résumés, assessments and jobs across multiple locations, alongside subscription-based access.",
     text: "Contributed résumé uploads, subscription-based access, college exports, assessments and multi-location job support, alongside mentor and integration workflows.",
     tools: ["React", "Node.js", "Express", "Prisma", "PostgreSQL"],
   },
   {
-    name: "Bringing campaign operations into one flow",
+    name: "Campaign setup & engagement automation",
     tag: "ONBOARDING & AUTOMATION",
     problem:
-      "Organizations need a path from account setup to creating campaigns and managing engagement across channels.",
+      "Organizations needed to get from account setup to campaign creation and follow-up across social, email and SMS.",
     text: "Developed onboarding and organization setup, social campaign editing and automated engagement workflows. Extended backend support for email and SMS campaigns.",
     tools: ["React", "Node.js", "Express", "Prisma", "PostgreSQL"],
   },
@@ -325,10 +324,17 @@ export default function App() {
                   <span className="timeline-point" />
                   <p className="small-label">{p.tag}</p>
                   <h3>{p.name}</h3>
-                  <p className="experience-problem">{p.problem}</p>
-                  <p>
-                    <strong>My contribution.</strong> {p.text}
-                  </p>
+                  <dl className="experience-story">
+                    <div>
+                      <dt>What I built</dt>
+                      <dd>{p.text}</dd>
+                    </div>
+                    <div>
+                      <dt>The problem it addressed</dt>
+                      <dd>{p.problem}</dd>
+                    </div>
+                  </dl>
+                  <p className="experience-tools-label">Technologies used</p>
                   <div className="tags">
                     {p.tools.map((tool) => (
                       <span key={tool}>{tool}</span>

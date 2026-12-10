@@ -837,3 +837,259 @@ dialog::backdrop {
     transform: none !important;
   }
 }
+/* The second direction uses a broad sky-lit stage and a real 3D character. */
+.original-hero {
+  width: 100%;
+  max-width: none;
+  min-height: 650px;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  padding: 45px max(24px, calc((100vw - 1180px) / 2)) 65px;
+  background: linear-gradient(130deg, #f2f9ff 8%, #e1f2ff 57%, #d1eafa 100%);
+  isolation: isolate;
+  overflow: hidden;
+  gap: 0;
+  border-bottom: 1px solid #d2e7f5;
+}
+.original-hero::before {
+  display: none;
+}
+.original-hero::after {
+  content: "";
+  position: absolute;
+  bottom: -130px;
+  left: -10%;
+  width: 120%;
+  height: 170px;
+  background: var(--bg);
+  border-radius: 50% 50% 0 0;
+  z-index: -1;
+}
+.original-hero .modern-intro {
+  position: relative;
+  z-index: 2;
+  padding-block: 15px;
+}
+.original-hero .modern-bio {
+  max-width: 390px;
+}
+.developer-scene-3d {
+  position: relative;
+  width: calc(100% + 40px);
+  min-height: 540px;
+  align-self: center;
+  justify-self: center;
+  margin-left: 10px;
+}
+.world-stage {
+  width: 100%;
+  height: 490px;
+  touch-action: pan-y;
+}
+.developer-world-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.world-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-size: 0.58rem;
+  font-family: monospace;
+  letter-spacing: 0.14em;
+  color: #4e799a;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+.world-kicker > span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #419a9d;
+}
+.world-controls {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  position: relative;
+  margin-top: -4px;
+}
+.world-controls button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid #abcde5;
+  border-radius: 24px;
+  background: #ffffffbb;
+  backdrop-filter: blur(8px);
+  padding: 9px 14px;
+  font-size: 0.68rem;
+  color: #295c84;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+.world-controls button:hover {
+  background: white;
+  transform: translateY(-2px);
+}
+.world-controls button[aria-pressed="false"] {
+  background: #fff;
+  color: #2455d6;
+  box-shadow: 0 3px 12px #345d8b15;
+}
+.world-hint {
+  text-align: center;
+  color: #61849f;
+  font-size: 0.62rem;
+  margin-top: 12px;
+}
+.world-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  color: #587c9c;
+  font-size: 0.75rem;
+  pointer-events: none;
+}
+.loading-orbit {
+  width: 21px;
+  height: 21px;
+  border: 2px solid #bfd5ea;
+  border-top-color: #3479d6;
+  border-radius: 50%;
+}
+.world-fallback {
+  position: absolute;
+  inset: 20px 0 50px;
+  background: #e7f4ff;
+}
+.world-fallback > p {
+  font-size: 0.65rem;
+  text-align: center;
+  color: #4d6f8e;
+}
+.world-greeting {
+  position: absolute;
+  top: 90px;
+  left: 50%;
+  translate: -50% 0;
+  background: #fff;
+  padding: 9px 16px;
+  border: 1px solid #c3d9ef;
+  border-radius: 16px;
+  font-size: 0.7rem;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+  box-shadow: 0 8px 24px #2a53731a;
+  pointer-events: none;
+}
+.world-greeting.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.experience-story {
+  margin: 0;
+  display: grid;
+  gap: 18px;
+}
+.experience-story > div {
+  display: grid;
+  grid-template-columns: 145px minmax(0, 1fr);
+  gap: 16px;
+}
+.experience-story dt,
+.experience-tools-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #426684;
+}
+.experience-story dd {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.85;
+  color: var(--muted);
+}
+.experience-tools-label {
+  margin-top: 20px;
+}
+.experience-product .tags {
+  margin-top: 9px;
+}
+.experience-product {
+  padding-bottom: 38px;
+}
+@media (max-width: 1000px) {
+  .original-hero {
+    grid-template-columns: 1fr 1fr;
+    min-height: 610px;
+    padding-block: 35px 55px;
+  }
+  .developer-scene-3d {
+    width: calc(100% + 55px);
+    margin-left: 0;
+    min-height: 500px;
+  }
+  .world-stage {
+    height: 450px;
+  }
+  .original-hero h1 {
+    font-size: 2.6rem;
+  }
+  .experience-story > div {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+}
+@media (max-width: 760px) {
+  .original-hero {
+    grid-template-columns: 1fr;
+    padding: 28px 22px 40px;
+    gap: 28px;
+  }
+  .original-hero .modern-intro {
+    padding-block: 0;
+  }
+  .original-hero h1 {
+    font-size: clamp(2.5rem, 9vw, 3.4rem);
+  }
+  .developer-scene-3d {
+    width: calc(100% + 44px);
+    margin: 0;
+    min-height: 460px;
+    max-width: 650px;
+  }
+  .world-stage {
+    height: 410px;
+  }
+  .world-kicker {
+    font-size: 0.54rem;
+  }
+  .world-controls button {
+    font-size: 0.65rem;
+    padding: 10px 13px;
+  }
+  .world-greeting {
+    top: 65px;
+    font-size: 0.65rem;
+  }
+  .experience-story {
+    gap: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .world-controls button,
+  .world-greeting {
+    transition: none;
+  }
+}
