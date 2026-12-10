@@ -34,6 +34,7 @@ import Playground from "./components/Playground";
 import ProjectExplorer from "./components/ProjectExplorer";
 import { PortfolioMotion } from "./components/PortfolioMotion";
 import StackFlow from "./components/StackFlow";
+import SectionSketch from "./components/SectionSketch";
 
 const navigation = [
   ["home", "Home"],
@@ -63,8 +64,23 @@ const email = "rishavjaiswal864@gmail.com";
 
 export default function App() {
   const systemReduced = useReducedMotion();
-  const [motionOverride, setMotionOverride] = useState(null);
+  const [motionOverride, setMotionOverride] = useState(() => {
+    try {
+      const saved = localStorage.getItem("portfolio-motion");
+      return saved === "on" ? true : saved === "off" ? false : null;
+    } catch {
+      return null;
+    }
+  });
   const reduced = !(motionOverride ?? !systemReduced);
+  const toggleMotion = () => {
+    setMotionOverride(reduced);
+    try {
+      localStorage.setItem("portfolio-motion", reduced ? "on" : "off");
+    } catch {
+      /* Storage can be unavailable in private browsing. */
+    }
+  };
   useEffect(() => {
     document.documentElement.dataset.motion = reduced ? "off" : "on";
   }, [reduced]);
@@ -108,12 +124,12 @@ export default function App() {
     };
   }, []);
   const reveal = reduced
-    ? {}
+    ? { initial: false, animate: { opacity: 1, y: 0 } }
     : {
-        initial: { opacity: 0, y: 22 },
+        initial: { opacity: 0, y: 32 },
         whileInView: { opacity: 1, y: 0 },
-        viewport: { once: true, amount: 0.08 },
-        transition: { duration: 0.5 },
+        viewport: { once: false, amount: 0.2 },
+        transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] },
       };
   const shown = projects.filter(
     (p) =>
@@ -139,7 +155,7 @@ export default function App() {
   };
   return (
     <PortfolioMotion.Provider
-      value={{ enabled: !reduced, toggle: () => setMotionOverride(reduced) }}
+      value={{ enabled: !reduced, toggle: toggleMotion }}
     >
       <MotionConfig reducedMotion={reduced ? "always" : "never"}>
         <a className="skip-link" href="#main">
@@ -181,9 +197,10 @@ export default function App() {
                 title={
                   reduced ? "Enable page animations" : "Pause page animations"
                 }
-                onClick={() => setMotionOverride(reduced)}
+                onClick={toggleMotion}
               >
                 {reduced ? <FiPlay /> : <FiPause />}
+                <span>{reduced ? "Motion off" : "Motion on"}</span>
               </button>
               <button
                 className="icon-button command-trigger"
@@ -288,6 +305,7 @@ export default function App() {
                 <h2>
                   Experience<span>.</span>
                 </h2>
+                <SectionSketch kind="systems" />
               </div>
               <p>
                 From recruitment workflows to campaign automation, I work across
@@ -295,7 +313,7 @@ export default function App() {
                 together.
               </p>
             </motion.div>
-            <motion.div className="experience-summary" {...reveal}>
+            <div className="experience-summary">
               <div className="experience-role-line">
                 <div>
                   <p className="role-badge">CURRENT ROLE</p>
@@ -316,16 +334,21 @@ export default function App() {
                 {experiencePoints.map((point, i) => (
                   <motion.li
                     key={point}
-                    initial={reduced ? false : { opacity: 0, y: 10 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.1 }}
-                    transition={{ duration: 0.3, delay: (i % 3) * 0.04 }}
+                    initial={reduced ? false : { opacity: 0, x: -24 }}
+                    animate={reduced ? { opacity: 1, x: 0 } : undefined}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: false, amount: 0.5 }}
+                    transition={{
+                      duration: 0.6,
+                      delay: (i % 3) * 0.08,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
                   >
                     {point}
                   </motion.li>
                 ))}
               </ol>
-            </motion.div>
+            </div>
             <details className="earlier-role">
               <summary>
                 <span>
@@ -348,6 +371,7 @@ export default function App() {
                   <h2>
                     Selected <span>work.</span>
                   </h2>
+                  <SectionSketch kind="projects" />
                 </div>
                 <p>
                   Personal projects and experiments. A closer look at the
@@ -388,15 +412,26 @@ export default function App() {
               </p>
               <motion.div layout={!reduced} className="project-grid">
                 <AnimatePresence mode="popLayout">
-                  {shown.map((p) => (
+                  {shown.map((p, i) => (
                     <motion.article
                       layout={!reduced}
                       key={p.key}
                       className="project-card"
-                      initial={reduced ? false : { opacity: 0, y: 15 }}
-                      animate={{ opacity: 1, y: 0 }}
+                      initial={
+                        reduced ? false : { opacity: 0, y: 45, scale: 0.96 }
+                      }
+                      animate={
+                        reduced ? { opacity: 1, y: 0, scale: 1 } : undefined
+                      }
+                      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                      viewport={{ once: false, amount: 0.12 }}
+                      whileHover={reduced ? undefined : { y: -7 }}
                       exit={reduced ? {} : { opacity: 0, scale: 0.97 }}
-                      transition={{ duration: 0.25 }}
+                      transition={{
+                        duration: 0.55,
+                        delay: (i % 2) * 0.1,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
                     >
                       <div className={`project-visual visual-${p.key}`}>
                         {p.key === 8 && (
@@ -493,6 +528,7 @@ export default function App() {
                 <h2>
                   Across <span>the stack.</span>
                 </h2>
+                <SectionSketch kind="skills" />
               </div>
               <p>
                 A toolkit shaped by hands-on product work, with an eye for the
@@ -543,27 +579,41 @@ export default function App() {
                     "OpenAI API",
                   ],
                 },
-              ].map(({ Icon, title, text, tools }) => (
+              ].map(({ Icon, title, text, tools }, i) => (
                 <motion.article
                   className="skill-card"
                   key={title}
                   {...reveal}
                   whileHover={reduced ? undefined : { y: -6 }}
-                  transition={{ type: "spring", stiffness: 220, damping: 22 }}
+                  transition={{
+                    type: "spring",
+                    stiffness: 130,
+                    damping: 21,
+                    delay: i * 0.12,
+                  }}
                 >
                   <Icon />
                   <h3>{title}</h3>
                   <p>{text}</p>
                   <div className="tags">
-                    {tools.map((t) => (
-                      <span key={t}>{t}</span>
+                    {tools.map((t, toolIndex) => (
+                      <motion.span
+                        key={t}
+                        initial={reduced ? false : { opacity: 0, y: 12 }}
+                        animate={reduced ? { opacity: 1, y: 0 } : undefined}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: false }}
+                        transition={{ delay: toolIndex * 0.06, duration: 0.35 }}
+                      >
+                        {t}
+                      </motion.span>
                     ))}
                   </div>
                 </motion.article>
               ))}
             </div>
             <StackFlow />
-            <div className="learning-row">
+            <motion.div className="learning-row" {...reveal}>
               <div>
                 <p className="eyebrow">ALWAYS LEARNING</p>
                 <h3>Practice meets progress.</h3>
@@ -599,10 +649,10 @@ export default function App() {
                   </a>
                 ))}
               </div>
-            </div>
+            </motion.div>
           </section>
           <Playground />
-          <div className="quick-contact shell">
+          <motion.div className="quick-contact shell" {...reveal}>
             <div>
               <FiMail />
               <span>{email}</span>
@@ -611,7 +661,7 @@ export default function App() {
               {copied === "Email copied" ? <FiCheck /> : <FiCopy />} Copy email
             </button>
             <span role="status">{copied}</span>
-          </div>
+          </motion.div>
           <Contact />
         </main>
         <footer className="shell footer">

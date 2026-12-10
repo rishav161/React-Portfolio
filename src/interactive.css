@@ -826,13 +826,13 @@ dialog::backdrop {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .developer-scene * {
+  html:not([data-motion="on"]) .developer-scene * {
     animation: none !important;
   }
-  .scene-canvas svg,
-  .preview-tile .preview-window,
-  .preview-window img,
-  .demo-card {
+  html:not([data-motion="on"]) .scene-canvas svg,
+  html:not([data-motion="on"]) .preview-tile .preview-window,
+  html:not([data-motion="on"]) .preview-window img,
+  html:not([data-motion="on"]) .demo-card {
     transition: none !important;
     transform: none !important;
   }
@@ -1387,6 +1387,141 @@ html[data-motion="off"] .preview-tile:hover .preview-window {
   font-weight: 600;
   color: var(--blue);
   font-size: 0.95rem;
+}
+
+/* Small animated drawings make each chapter feel alive without moving its text. */
+.section-sketch {
+  width: 164px;
+  height: 70px;
+  margin-top: 16px;
+  color: #2455e6;
+  pointer-events: none;
+}
+.section-sketch svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.section-sketch .sketch-track {
+  stroke: #cbdcf0;
+  stroke-width: 3;
+}
+.section-sketch .sketch-signal {
+  stroke-width: 3;
+  stroke-dasharray: 18 220;
+  animation: signal-travel 3.2s linear infinite;
+}
+.section-sketch .sketch-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: node-breathe 3.2s ease-in-out infinite;
+}
+.sketch-window.front {
+  animation: window-float 4s ease-in-out infinite;
+}
+.sketch-window.back {
+  animation: window-float 4s ease-in-out -2s infinite reverse;
+}
+.sketch-code {
+  stroke-dasharray: 34;
+  animation: code-draw 4s ease-in-out infinite;
+}
+.sketch-orbit {
+  stroke: #afc9f0;
+  transform-origin: 90px 38px;
+  transform: rotate(-15deg);
+}
+.sketch-orbit.orbit-two {
+  transform: rotate(25deg);
+}
+.sketch-satellite {
+  transform-origin: 90px 38px;
+  animation: satellite-turn 10s linear infinite;
+}
+.section-sketch[data-running="false"] * {
+  animation-play-state: paused !important;
+}
+.contact .section-sketch {
+  margin: 18px auto;
+}
+.motion-toggle {
+  width: auto;
+  padding: 0 12px;
+  gap: 7px;
+}
+.motion-toggle span {
+  font-size: 0.7rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.experience-achievements li {
+  border-radius: 6px;
+  transition: background-color 0.25s;
+}
+.experience-achievements li:hover {
+  background-color: #eef5ff;
+}
+html[data-motion="off"] *,
+html[data-motion="off"] *::before,
+html[data-motion="off"] *::after {
+  animation-play-state: paused !important;
+  transition-duration: 0s !important;
+}
+@keyframes signal-travel {
+  to {
+    stroke-dashoffset: -238;
+  }
+}
+@keyframes node-breathe {
+  0%,
+  70%,
+  100% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.5);
+  }
+}
+@keyframes window-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+@keyframes code-draw {
+  0%,
+  100% {
+    stroke-dashoffset: 34;
+  }
+  40%,
+  75% {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes satellite-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (max-width: 760px) {
+  .section-sketch {
+    width: 132px;
+    height: 56px;
+    margin-top: 12px;
+  }
+  .motion-toggle {
+    padding: 0 8px;
+  }
+  .motion-toggle span {
+    font-size: 0.6rem;
+  }
 }
 @media (max-width: 760px) {
   .experience-role-line {
