@@ -18,7 +18,7 @@ Run `npm run build` for the production output in `dist/`. Vercel can use the exi
 - Quick navigation: Ctrl/Cmd+K, or the command button in the header.
 - Light-only cobalt/ink visual identity, responsive mobile navigation, and keyboard focus styles.
 - Original procedural 3D character built with Three.js: sculpted hair, glasses, a hoodie, laptop, floating seat, flowing instanced bead streams, cursor tracking and a wave interaction. The 3D engine loads separately; a drawn workbench is the fallback if WebGL is unavailable. Reduced motion starts the scene paused, with an explicit Play animation control. Rendering stops when offscreen or the browser tab is hidden.
-- Experience uses explicit What I built / The problem it addressed / Technologies used sections, with product names omitted.
+- Experience is one numbered list of concise contributions. Every point combines the build, the problem or purpose, and the relevant tools; no repeated subheadings or unverified metrics.
 - Project notebook with screenshots, overview, tools and source/demo links.
 - Live component playground with color, corner radius, layout, save/reset controls and CSS preview.
 - “Ask Rishav” portfolio guide with suggested questions, project lookup and grounded answers. This is a local, rule-based guide, not a generative AI service. It needs no API key and sends no chat data to a server. Unknown questions direct visitors to contact Rishav.
@@ -44,8 +44,8 @@ Inspiration: Josh Comeau (https://www.joshwcomeau.com/) for playful interaction,
 
 The header motion button and hero Play/Pause share one setting. Reduced motion is respected by default; explicit playback enables section transitions as well as the 3D scene. The character uses a separate shoulder, elbow and wrist pose with raise, wave and return phases. A paused greeting shows a static open palm and then returns to rest.
 
-Other interactions include a scroll-progress experience timeline, staggered project previews, animated notebook tabs, spring-based playground layout changes, and an illustrative React → Node.js → Redis/BullMQ → worker → Prisma/SQL job flow. The job demo performs no network action.
+Other interactions include subtle experience list reveals, staggered project previews, animated notebook tabs, spring-based playground layout changes, and an illustrative React → Node.js → Redis/BullMQ → worker → Prisma/SQL job flow. The job demo performs no network action.
 
-Experience now includes RBAC, bulk email delivery, Redis/BullMQ queues, retries, engagement tracking, Prisma-backed state and campaign credit workflows. No employer product names or unverified performance metrics are included.
+Experience includes RBAC, bulk email delivery, Redis/BullMQ queues, retries, engagement tracking, Prisma-backed state, campaign credit workflows, AWS S3 uploads and OpenAI-powered assessment generation. No employer product names or unverified performance metrics are included.
 
 Run `node --test tests/*.test.js` for answer-routing and wave-pose regression tests.
