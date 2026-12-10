@@ -13,6 +13,18 @@ export function answerPortfolio(question, projects) {
       href: "#contact",
       label: "Contact Rishav",
     };
+  if (/\b(aws|s3|storage|uploads)\b/.test(q))
+    return {
+      text: "Rishav worked on résumé upload flows with AWS S3 and the AWS SDK, including signed upload URLs and upload-limit fixes to support controlled document access.",
+      href: "#experience",
+      label: "See file-storage experience",
+    };
+  if (/\b(openai|ai|gpt|prompts)\b/.test(q))
+    return {
+      text: "Rishav worked on OpenAI-powered assessment question generation and prompt refinement, with API calls and configuration handled in the Node.js backend. This portfolio guide itself uses curated answers.",
+      href: "#experience",
+      label: "See AI integration experience",
+    };
   if (/\b(rbac|permissions|authorization|tenant)\b/.test(q))
     return {
       text: "Rishav worked on role-based permissions, tenant-aware access checks and email/SMS module authorization, using Node.js, Express, TypeScript and Prisma-backed data.",
