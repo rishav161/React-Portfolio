@@ -15,46 +15,28 @@ import "aos/dist/aos.css"
 
 function App() {
   const [scrollProgress, setScrollProgress] = useState(0)
-  const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
-    // Simulate loading time
-    const timer = setTimeout(() => {
-      setIsLoading(false)
-    }, 2000)
 
     Aos.init({
       duration: 1000,
       once: true,
-      offset: 100
+      offset: 50,
+      disable: window.matchMedia('(prefers-reduced-motion: reduce)').matches
     })
 
     const handleScroll = () => {
       const totalScroll = document.documentElement.scrollHeight - window.innerHeight
-      const currentProgress = (window.pageYOffset / totalScroll) * 100
+      const currentProgress = totalScroll > 0 ? (window.scrollY / totalScroll) * 100 : 0
       setScrollProgress(currentProgress)
     }
 
     window.addEventListener('scroll', handleScroll)
     return () => {
       window.removeEventListener('scroll', handleScroll)
-      clearTimeout(timer)
+
     }
   }, [])
-  
-  if (isLoading) {
-    return (
-      <ThemeProvider>
-        <div className="loading-screen">
-          <div className="loading-content">
-            <div className="loading-logo">Rishav.dev</div>
-            <div className="loading-spinner"></div>
-            <p>Loading amazing things...</p>
-          </div>
-        </div>
-      </ThemeProvider>
-    )
-  }
   
   return (
     <ThemeProvider>
@@ -71,8 +53,9 @@ function App() {
       {/* Scroll Progress Bar */}
       <div className="scroll-progress" style={{ width: `${scrollProgress}%` }}></div>
       
+      <a className="skip-link" href="#main-content">Skip to content</a>
       <Navbar />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <Home />
         <Experience />
         <Skill />
@@ -82,10 +65,12 @@ function App() {
         <Contact />
       </main>
       
+      <footer className="portfolio-footer"><div className="container"><span>© {new Date().getFullYear()} Rishav Jaiswal</span><span>Built with React · <a href="#contact">Let’s build something useful ↗</a></span></div></footer>
       {/* Back to Top Button */}
       {scrollProgress > 20 && (
         <button 
           className="back-to-top"
+          aria-label="Back to top"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         >
           ↑
