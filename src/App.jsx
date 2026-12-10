@@ -26,29 +26,51 @@ import projects from "./components/data/projects.json";
 import certificates from "./components/data/certifications.json";
 import resume from "./pdf/Rishav_Jaiswal_Resume.pdf";
 import Contact from "./components/Contact";
+import DeveloperScene from "./components/DeveloperScene";
+import PortfolioChat from "./components/PortfolioChat";
+import Playground from "./components/Playground";
+import ProjectExplorer from "./components/ProjectExplorer";
+import "./interactive.css";
 
 const navigation = [
   ["home", "Home"],
   ["experience", "Experience"],
   ["project", "Projects"],
   ["skills", "Skills"],
+  ["playground", "Playground"],
   ["contact", "Contact"],
 ];
 const products = [
   {
-    name: "IRMA Engine",
-    tag: "SaaS · Outreach & forecasting",
-    text: "Built lead management and campaign workflows, tenant-aware access controls, and reporting. Recent work connects saved audiences, outreach planning, and forecasting with approval and recovery safeguards.",
+    name: "Connecting outreach from planning to follow-up",
+    tag: "WORKFLOWS & ACCESS CONTROL",
+    problem:
+      "Teams need to manage leads, audiences and outreach while keeping each organization's access separate.",
+    text: "Built lead and campaign workflows, tenant-aware permissions and reporting. Connected saved audiences and forecasting with approval and recovery safeguards.",
+    tools: [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Prisma",
+    ],
   },
   {
-    name: "Hiremitra",
-    tag: "Recruitment · Career platform",
-    text: "Worked on subscription-based access, résumé upload workflows, college exports, assessments, and multi-location job support. Contributed to mentor tasks and integration workflows across the platform.",
+    name: "Making recruitment workflows easier to manage",
+    tag: "RECRUITMENT & PLATFORM FEATURES",
+    problem:
+      "Career platforms need connected workflows for candidate documents, assessments, job locations and subscription access.",
+    text: "Contributed résumé uploads, subscription-based access, college exports, assessments and multi-location job support, alongside mentor and integration workflows.",
+    tools: ["React", "Node.js", "Express", "Prisma", "PostgreSQL"],
   },
   {
-    name: "Campaign Pulse",
-    tag: "Marketing · Campaign automation",
-    text: "Developed onboarding and organization setup, social campaign editing, and automated engagement workflows. Extended backend support for email and SMS campaign modules.",
+    name: "Bringing campaign operations into one flow",
+    tag: "ONBOARDING & AUTOMATION",
+    problem:
+      "Organizations need a path from account setup to creating campaigns and managing engagement across channels.",
+    text: "Developed onboarding and organization setup, social campaign editing and automated engagement workflows. Extended backend support for email and SMS campaigns.",
+    tools: ["React", "Node.js", "Express", "Prisma", "PostgreSQL"],
   },
 ];
 const categoryFor = (p) =>
@@ -63,9 +85,6 @@ export default function App() {
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30 });
-  const [previewIndex, setPreviewIndex] = useState(0);
-  const previewProjects = [projects[0], projects[6], projects[7]];
-  const featured = previewProjects[previewIndex];
   const [menu, setMenu] = useState(false);
   const [active, setActive] = useState("home");
   const [filter, setFilter] = useState("All");
@@ -190,22 +209,21 @@ export default function App() {
         </div>
       </header>
       <main id="main" tabIndex="-1">
-        <section id="home" className="modern-hero shell">
+        <section id="home" className="modern-hero shell original-hero">
           <motion.div className="modern-intro" {...reveal}>
             <p className="hero-role">FULL-STACK DEVELOPER</p>
-            <p className="hello-line">Hey there, I’m</p>
+            <p className="hello-line">Hey, I’m</p>
             <h1>
               Rishav Jaiswal<span>.</span>
             </h1>
             <h2>
-              I build web products,
-              <br />
-              from interface to API.
+              A little curiosity.
+              <br />A lot of building.
             </h2>
             <p className="modern-bio">
-              React on the front. Node.js behind the scenes. I bring them
-              together to build useful, reliable software. Currently working on
-              SaaS products at <a href="#experience">Ishvara Tech.</a>
+              I turn ideas into interfaces you can use and systems you can rely
+              on. Full-stack developer at <a href="#experience">Ishvara Tech</a>
+              , always making something on the side.
             </p>
             <div className="button-row">
               <a className="button primary" href="#project">
@@ -234,94 +252,18 @@ export default function App() {
                 <FiMail /> Email
               </a>
             </div>
-            <p className="location-note">Based in Bhubaneswar, India</p>
-          </motion.div>
-          <motion.div className="project-showcase" {...reveal}>
-            <div className="showcase-heading">
-              <span className="small-label">A FEW THINGS I’VE BUILT</span>
-              <span>Personal projects</span>
-            </div>
-            <div
-              className="showcase-stage"
-              id="project-preview"
-              role="tabpanel"
-              aria-labelledby={`preview-tab-${previewIndex}`}
+            <button
+              className="hero-ask"
+              onClick={() =>
+                window.dispatchEvent(new Event("open-portfolio-chat"))
+              }
             >
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.div
-                  key={featured.key}
-                  initial={reduced ? false : { opacity: 0, x: 18, scale: 0.98 }}
-                  animate={{ opacity: 1, x: 0, scale: 1 }}
-                  exit={reduced ? {} : { opacity: 0, x: -12 }}
-                  transition={{ duration: 0.25 }}
-                >
-                  <div className="showcase-image">
-                    <img
-                      src={`/assets/Images/${featured.imageSrc}`}
-                      alt={`${featured.title} project preview`}
-                      width="640"
-                      height="400"
-                      fetchPriority="high"
-                    />
-                  </div>
-                  <div className="showcase-caption">
-                    <div>
-                      <span className="small-label">
-                        {categoryFor(featured)}
-                      </span>
-                      <h3>{featured.title}</h3>
-                    </div>
-                    <a
-                      href={featured.demo || featured.source}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={`Open ${featured.title}`}
-                    >
-                      {featured.demo ? "Live demo" : "Source code"}
-                    </a>
-                  </div>
-                </motion.div>
-              </AnimatePresence>
-            </div>
-            <div
-              className="showcase-tabs"
-              role="tablist"
-              aria-label="Featured project previews"
-            >
-              {["KhaoPio", "Pokédex", "UI Builder"].map((label, i) => (
-                <button
-                  key={label}
-                  id={`preview-tab-${i}`}
-                  role="tab"
-                  aria-selected={previewIndex === i}
-                  aria-controls="project-preview"
-                  tabIndex={previewIndex === i ? 0 : -1}
-                  onClick={() => setPreviewIndex(i)}
-                  onKeyDown={(e) => {
-                    if (
-                      ["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)
-                    ) {
-                      e.preventDefault();
-                      const next =
-                        e.key === "Home"
-                          ? 0
-                          : e.key === "End"
-                            ? 2
-                            : (i + (e.key === "ArrowRight" ? 1 : 2)) % 3;
-                      setPreviewIndex(next);
-                      document.getElementById(`preview-tab-${next}`).focus();
-                    }
-                  }}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-            <p className="preview-hint">
-              Pick a project to take a closer look.
-            </p>
+              Curious about my work? <strong>Ask my portfolio ↗</strong>
+            </button>
           </motion.div>
+          <DeveloperScene />
         </section>
+        <ProjectExplorer />
         <div className="stack-strip">
           <div className="shell">
             <span className="small-label">MY EVERYDAY TOOLKIT</span>
@@ -383,7 +325,15 @@ export default function App() {
                   <span className="timeline-point" />
                   <p className="small-label">{p.tag}</p>
                   <h3>{p.name}</h3>
-                  <p>{p.text}</p>
+                  <p className="experience-problem">{p.problem}</p>
+                  <p>
+                    <strong>My contribution.</strong> {p.text}
+                  </p>
+                  <div className="tags">
+                    {p.tools.map((tool) => (
+                      <span key={tool}>{tool}</span>
+                    ))}
+                  </div>
                 </motion.article>
               ))}
             </div>
@@ -644,6 +594,7 @@ export default function App() {
             </div>
           </div>
         </section>
+        <Playground />
         <div className="quick-contact shell">
           <div>
             <FiMail />
@@ -665,6 +616,7 @@ export default function App() {
         </span>
         <a href="#home">Back to top</a>
       </footer>
+      <PortfolioChat />
       <dialog
         ref={dialog}
         className="command-dialog"
