@@ -13,6 +13,30 @@ export function answerPortfolio(question, projects) {
       href: "#contact",
       label: "Contact Rishav",
     };
+  if (/\b(rbac|permissions|authorization|tenant)\b/.test(q))
+    return {
+      text: "Rishav worked on role-based permissions, tenant-aware access checks and email/SMS module authorization, using Node.js, Express, TypeScript and Prisma-backed data.",
+      href: "#experience",
+      label: "See access-control experience",
+    };
+  if (
+    /\b(redis|bullmq|queue|queues|worker|workers|bulk)\b/.test(q) ||
+    /email.*campaign|campaign.*email/.test(q)
+  )
+    return {
+      text: "Rishav worked on bulk email campaign processing with Redis-backed BullMQ queues and workers, including retry handling, per-recipient engagement tracking and campaign credit workflows.",
+      href: "#experience",
+      label: "See campaign and queue work",
+    };
+  if (
+    /\b(prisma|database|databases)\b/.test(q) &&
+    /\b(experience|work|used|use)\b/.test(q)
+  )
+    return {
+      text: "Rishav uses Prisma and SQL-backed data models in campaign and recruitment APIs, including campaign updates, subscription access and credit-deduction workflows.",
+      href: "#experience",
+      label: "See database experience",
+    };
   if (/\b(contact|email|reach|hire|hiring)\b/.test(q))
     return {
       text: "You can reach Rishav at rishavjaiswal864@gmail.com, or use the contact section to discuss a role or a project.",
