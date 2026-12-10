@@ -39,3 +39,13 @@ Run `node --test tests/portfolioAnswers.test.js` for portfolio guide regression 
 ## Design references
 
 Inspiration: Josh Comeau (https://www.joshwcomeau.com/) for playful interaction, Emil Kowalski (https://emilkowal.ski/) for interface craft, and askJun (https://askjun.org/) for conversational portfolio discovery. The workbench illustration, layout and code are original; no reference artwork was copied.
+
+## Motion and technical experience
+
+The header motion button and hero Play/Pause share one setting. Reduced motion is respected by default; explicit playback enables section transitions as well as the 3D scene. The character uses a separate shoulder, elbow and wrist pose with raise, wave and return phases. A paused greeting shows a static open palm and then returns to rest.
+
+Other interactions include a scroll-progress experience timeline, staggered project previews, animated notebook tabs, spring-based playground layout changes, and an illustrative React → Node.js → Redis/BullMQ → worker → Prisma/SQL job flow. The job demo performs no network action.
+
+Experience now includes RBAC, bulk email delivery, Redis/BullMQ queues, retries, engagement tracking, Prisma-backed state and campaign credit workflows. No employer product names or unverified performance metrics are included.
+
+Run `node --test tests/*.test.js` for answer-routing and wave-pose regression tests.
