@@ -42,9 +42,11 @@ Inspiration: Josh Comeau (https://www.joshwcomeau.com/) for playful interaction,
 
 ## Motion and technical experience
 
-The header motion button and hero Play/Pause share one setting. Reduced motion is respected by default; explicit playback enables section transitions as well as the 3D scene. The character uses a separate shoulder, elbow and wrist pose with raise, wave and return phases. A paused greeting shows a static open palm and then returns to rest.
+The labeled header motion button and hero Play/Pause share one setting, saved in local storage when available. Reduced motion is respected by default; explicit playback enables section transitions as well as the 3D scene. The character uses a separate shoulder, elbow and wrist pose with raise, wave and return phases. A paused greeting shows a static open palm and then returns to rest.
 
-Other interactions include subtle experience list reveals, staggered project previews, animated notebook tabs, spring-based playground layout changes, and an illustrative React → Node.js → Redis/BullMQ → worker → Prisma/SQL job flow. The job demo performs no network action.
+Experience points slide into view, project cards reveal when reached rather than at page load, and skill cards and tool names enter in sequence. Reveals replay on returning to a section. Original animated circuit, browser-window and orbit drawings run only while visible and stop when motion is paused or the tab is hidden. Playground, learning and contact sections also reveal on scroll. The illustrative React → Node.js → Redis/BullMQ → worker → Prisma/SQL job flow runs automatically when reached, with a replay button; it performs no network action. Notebook tabs and playground controls retain their interaction animations.
+
+Browser checks cover saved motion after refresh, pause/resume, viewport-triggered project cards, project filtering, automatic job completion, contact validation, and narrow-screen navigation without horizontal overflow.
 
 Experience includes RBAC, bulk email delivery, Redis/BullMQ queues, retries, engagement tracking, Prisma-backed state, campaign credit workflows, AWS S3 uploads and OpenAI-powered assessment generation. No employer product names or unverified performance metrics are included.
 
