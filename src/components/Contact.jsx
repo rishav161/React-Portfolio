@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { FaLinkedin, FaGithubSquare, FaEnvelope, FaPhone, FaMapMarkerAlt, FaPaperPlane, FaCheckCircle, FaExclamationCircle } from "react-icons/fa";
+import { FaLinkedin, FaGithubSquare, FaEnvelope, FaMapMarkerAlt, FaPaperPlane, FaCheckCircle, FaExclamationCircle } from "react-icons/fa";
 import { motion, AnimatePresence } from 'framer-motion'
 
 const Contact = () => {
@@ -139,7 +139,7 @@ const Contact = () => {
       <div className="container">
         <div className="section-header" data-aos="fade-up" data-aos-duration="1000">
           <h1>Get In Touch</h1>
-          <p>I'm always open to discussing new opportunities, interesting projects, or just having a chat about technology</p>
+          <p>I’m always open to discussing new opportunities, interesting projects, or just having a chat about technology</p>
         </div>
         
         <div className="contact-content">
@@ -155,51 +155,67 @@ const Contact = () => {
             <h3>Send Me a Message</h3>
             <form onSubmit={handleSubmit} className="contact-form">
               <div className="form-group">
+                <label htmlFor="contact-name">Your name</label>
                 <input
                   type="text"
+                  id="contact-name"
                   name="name"
+                  aria-invalid={Boolean(errors.name)}
+                  aria-describedby={errors.name ? "error-name" : undefined}
                   placeholder="Your Name *"
                   value={formData.name}
                   onChange={handleChange}
                   className={errors.name ? 'error' : ''}
                 />
-                {errors.name && <span className="error-message">{errors.name}</span>}
+                {errors.name && <span id="error-name" className="error-message">{errors.name}</span>}
               </div>
 
               <div className="form-group">
+                <label htmlFor="contact-email">Email address</label>
                 <input
                   type="email"
+                  id="contact-email"
                   name="email"
+                  aria-invalid={Boolean(errors.email)}
+                  aria-describedby={errors.email ? "error-email" : undefined}
                   placeholder="Your Email *"
                   value={formData.email}
                   onChange={handleChange}
                   className={errors.email ? 'error' : ''}
                 />
-                {errors.email && <span className="error-message">{errors.email}</span>}
+                {errors.email && <span id="error-email" className="error-message">{errors.email}</span>}
               </div>
 
               <div className="form-group">
+                <label htmlFor="contact-subject">Subject</label>
                 <input
                   type="text"
+                  id="contact-subject"
                   name="subject"
+                  aria-invalid={Boolean(errors.subject)}
+                  aria-describedby={errors.subject ? "error-subject" : undefined}
                   placeholder="Subject *"
                   value={formData.subject}
                   onChange={handleChange}
                   className={errors.subject ? 'error' : ''}
                 />
-                {errors.subject && <span className="error-message">{errors.subject}</span>}
+                {errors.subject && <span id="error-subject" className="error-message">{errors.subject}</span>}
               </div>
 
               <div className="form-group">
+                <label htmlFor="contact-message">Message</label>
                 <textarea
+                  id="contact-message"
                   name="message"
+                  aria-invalid={Boolean(errors.message)}
+                  aria-describedby={errors.message ? "error-message" : undefined}
                   placeholder="Your Message *"
                   rows="5"
                   value={formData.message}
                   onChange={handleChange}
                   className={errors.message ? 'error' : ''}
                 ></textarea>
-                {errors.message && <span className="error-message">{errors.message}</span>}
+                {errors.message && <span id="error-message" className="error-message">{errors.message}</span>}
               </div>
 
               <motion.button
@@ -226,18 +242,18 @@ const Contact = () => {
               <AnimatePresence>
                 {submitStatus === 'success' && (
                   <motion.div
-                    className="submit-message success"
+                    className="submit-message success" role="status"
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -10 }}
                   >
                     <FaCheckCircle />
-                    <span>Message sent successfully! I'll get back to you soon.</span>
+                    <span>Message sent successfully! I’ll get back to you soon.</span>
                   </motion.div>
                 )}
                 {submitStatus === 'error' && (
                   <motion.div
-                    className="submit-message error"
+                    className="submit-message error" role="alert"
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -10 }}
@@ -317,8 +333,8 @@ const Contact = () => {
         </div>
         
         <div className="contact-cta" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
-          <h3>Let's Work Together</h3>
-          <p>I'm currently available for freelance opportunities and full-time positions. Let's discuss how I can help bring your ideas to life!</p>
+          <h3>Let’s Work Together</h3>
+          <p>I’m currently available for freelance opportunities and full-time positions. Let’s discuss how I can help bring your ideas to life!</p>
           <div className="cta-buttons">
             <motion.a 
               href="mailto:rishavjaiswal864@gmail.com" 

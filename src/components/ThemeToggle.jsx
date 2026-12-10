@@ -23,6 +23,7 @@ const ThemeToggle = () => {
       {/* Theme Toggle Button */}
       <motion.button
         className="theme-btn"
+        aria-label={isDarkMode ? "Switch to light theme" : "Switch to dark theme"}
         onClick={toggleTheme}
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.9 }}
@@ -35,6 +36,8 @@ const ThemeToggle = () => {
       <div className="color-picker-container">
         <motion.button
           className="color-picker-btn"
+          aria-label="Choose accent color"
+          aria-expanded={isColorPickerOpen}
           onClick={() => setIsColorPickerOpen(!isColorPickerOpen)}
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}

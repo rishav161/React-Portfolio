@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { FaCode, FaTrophy, FaExternalLinkAlt } from 'react-icons/fa'
+import { FaTrophy, FaExternalLinkAlt } from 'react-icons/fa'
 
 const CodingProfiles = () => {
   const profiles = [
@@ -18,7 +18,7 @@ const CodingProfiles = () => {
       icon: "https://upload.wikimedia.org/wikipedia/commons/4/40/HackerRank_Icon-1000px.png",
       
       description: "Coding competitions and skill assessments",
-      stats: "4* in pyhton and c"
+      stats: "4* in Python and C"
     }
   ]
 

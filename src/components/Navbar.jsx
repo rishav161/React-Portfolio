@@ -1,139 +1,22 @@
-import { useState, useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { FaBars, FaTimes } from 'react-icons/fa'
-import { motion, AnimatePresence } from 'framer-motion'
 import ThemeToggle from './ThemeToggle'
-
-const Navbar = () => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const [isScrolled, setIsScrolled] = useState(false)
-  const [activeSection, setActiveSection] = useState('home')
-
+const items = [['home', 'Home'], ['experience', 'Experience'], ['skills', 'Skills'], ['project', 'Projects'], ['certifications', 'Certifications'], ['coding-profiles', 'Coding'], ['contact', 'Contact']]
+export default function Navbar() {
+  const [open, setOpen] = useState(false)
+  const [active, setActive] = useState('home')
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50)
-    }
-
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) setActive(entry.target.id) }), { rootMargin: '-15% 0px -65% 0px' })
+    items.forEach(([id]) => { const element = document.getElementById(id); if (element) observer.observe(element) })
+    const close = () => { if (window.innerWidth > 768) setOpen(false) }
+    window.addEventListener('resize', close)
+    return () => { observer.disconnect(); window.removeEventListener('resize', close) }
   }, [])
-
-  // IntersectionObserver for accurate active section detection
   useEffect(() => {
-    const sections = ['home', 'experience', 'skills', 'project', 'certifications', 'coding-profiles', 'contact']
-    
-    const observerOptions = {
-      root: null,
-      rootMargin: '-20% 0px -70% 0px', // Trigger when section is in the middle of viewport
-      threshold: 0
-    }
-
-    const observerCallback = (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          setActiveSection(entry.target.id)
-        }
-      })
-    }
-
-    const observer = new IntersectionObserver(observerCallback, observerOptions)
-
-    // Observe all sections
-    sections.forEach((sectionId) => {
-      const element = document.getElementById(sectionId)
-      if (element) {
-        observer.observe(element)
-      }
-    })
-
-    return () => {
-      sections.forEach((sectionId) => {
-        const element = document.getElementById(sectionId)
-        if (element) {
-          observer.unobserve(element)
-        }
-      })
-    }
-  }, [])
-
-  const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen)
-    // Prevent body scroll when menu is open
-    document.body.style.overflow = !isMenuOpen ? 'hidden' : 'auto'
-  }
-
-  const closeMenu = () => {
-    setIsMenuOpen(false)
-    document.body.style.overflow = 'auto'
-  }
-
-  const navItems = [
-    { href: '#home', label: 'Home', id: 'home' },
-    { href: '#experience', label: 'Experience', id: 'experience' },
-    { href: '#skills', label: 'Skills', id: 'skills' },
-    { href: '#project', label: 'Projects', id: 'project' },
-    { href: '#certifications', label: 'Certifications', id: 'certifications' },
-    { href: '#coding-profiles', label: 'Coding', id: 'coding-profiles' },
-    { href: '#contact', label: 'Contact', id: 'contact' }
-  ]
-
-  return (
-    <motion.nav 
-      className={`nav_bar ${isScrolled ? 'scrolled' : ''}`}
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.5 }}
-    >
-      <div className="container nav-container">
-        <motion.div 
-          className='nav-brand'
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-        >
-          <a href="#home">Rishav.dev</a>
-        </motion.div>
-        
-        <AnimatePresence>
-          {(isMenuOpen || window.innerWidth > 768) && (
-            <motion.div 
-              className={`nav-menu ${isMenuOpen ? 'active' : ''}`}
-              initial={{ opacity: 0, x: 100 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: 100 }}
-              transition={{ duration: 0.3 }}
-            >
-              {navItems.map((item, index) => (
-                <motion.a
-                  key={item.id}
-                  href={item.href}
-                  className={`nav_items ${activeSection === item.id ? 'active' : ''}`}
-                  onClick={closeMenu}
-                  initial={{ opacity: 0, y: -20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.05 }}
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                >
-                  {item.label}
-                </motion.a>
-              ))}
-            </motion.div>
-          )}
-        </AnimatePresence>
-        
-        <div className="nav-controls">
-          <ThemeToggle />
-          <motion.div 
-            className="nav-toggle" 
-            onClick={toggleMenu}
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.9 }}
-          >
-            {isMenuOpen ? <FaTimes /> : <FaBars />}
-          </motion.div>
-        </div>
-      </div>
-    </motion.nav>
-  )
+    if (!open) return
+    const escape = event => { if (event.key === 'Escape') { setOpen(false); document.getElementById('menu-toggle')?.focus() } }
+    window.addEventListener('keydown', escape)
+    return () => window.removeEventListener('keydown', escape)
+  }, [open])
+  return <nav className="nav_bar scrolled" aria-label="Main navigation"><div className="container nav-container"><a className="nav-brand" href="#home" onClick={() => setOpen(false)}>Rishav.dev<span className="brand-dot">.</span></a><div className={`nav-menu ${open ? 'active' : ''}`} id="main-navigation">{items.map(([id, label]) => <a key={id} href={`#${id}`} className={`nav_items ${active === id ? 'active' : ''}`} aria-current={active === id ? 'location' : undefined} onClick={() => setOpen(false)}>{label}</a>)}</div><div className="nav-controls"><ThemeToggle /><button id="menu-toggle" className="nav-toggle" aria-label={open ? 'Close navigation' : 'Open navigation'} aria-expanded={open} aria-controls="main-navigation" onClick={() => setOpen(!open)}>{open ? <FaTimes /> : <FaBars />}</button></div></div></nav>
 }
-
-export default Navbar
