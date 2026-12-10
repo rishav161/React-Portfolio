@@ -43,62 +43,15 @@ const navigation = [
   ["playground", "Playground"],
   ["contact", "Contact"],
 ];
-const products = [
-  {
-    name: "Role-based access across organizations",
-    tag: "RBAC & TENANT ISOLATION",
-    problem:
-      "Different teams and roles needed access to the right modules and records without exposing another organization's data.",
-    text: "Worked on role-based permissions, tenant-aware access checks and email/SMS module authorization, connecting backend enforcement with the available product workflows.",
-    tools: ["Node.js", "Express", "TypeScript", "RBAC", "PostgreSQL", "Prisma"],
-  },
-  {
-    name: "Bulk email campaigns & background processing",
-    tag: "QUEUES & CAMPAIGN DELIVERY",
-    problem:
-      "Bulk campaign tasks needed background execution, delivery tracking and recovery when a send failed.",
-    text: "Worked on email campaign processing with Redis-backed BullMQ queues and workers, including retry handling and per-recipient engagement tracking. Also contributed to campaign credit deductions and email/SMS backend workflows.",
-    tools: ["Node.js", "TypeScript", "BullMQ", "Redis", "Nodemailer", "Prisma"],
-  },
-  {
-    name: "Relational data & campaign state",
-    tag: "DATABASES & PRODUCT INTEGRITY",
-    problem:
-      "Campaign edits, access rules, subscriptions and credit usage needed consistent records across connected product features.",
-    text: "Used Prisma and SQL-backed data models in campaign and recruitment APIs. Worked on campaign updates before review, credit-deduction workflows and subscription-based access so backend state supports the user journey.",
-    tools: ["Prisma", "PostgreSQL", "Node.js", "TypeScript", "REST APIs"],
-  },
-  {
-    name: "Lead management & outreach workflows",
-    tag: "WORKFLOWS & ACCESS CONTROL",
-    problem:
-      "Teams needed to move from saved leads to planned outreach while controlling access to each organization's data.",
-    text: "Built lead and campaign workflows, tenant-aware permissions and reporting. Connected saved audiences and forecasting with approval and recovery safeguards.",
-    tools: [
-      "React",
-      "TypeScript",
-      "Node.js",
-      "Express",
-      "PostgreSQL",
-      "Prisma",
-    ],
-  },
-  {
-    name: "Recruitment & candidate workflows",
-    tag: "RECRUITMENT & PLATFORM FEATURES",
-    problem:
-      "Hiring journeys needed to handle résumés, assessments and jobs across multiple locations, alongside subscription-based access.",
-    text: "Contributed résumé uploads, subscription-based access, college exports, assessments and multi-location job support, alongside mentor and integration workflows.",
-    tools: ["React", "Node.js", "Express", "Prisma", "PostgreSQL"],
-  },
-  {
-    name: "Campaign setup & engagement automation",
-    tag: "ONBOARDING & AUTOMATION",
-    problem:
-      "Organizations needed to get from account setup to campaign creation and follow-up across social, email and SMS.",
-    text: "Developed onboarding and organization setup, social campaign editing and automated engagement workflows. Extended backend support for email and SMS campaigns.",
-    tools: ["React", "Node.js", "Express", "Prisma", "PostgreSQL"],
-  },
+const experiencePoints = [
+  "Built role-based permissions and tenant-aware access checks with Node.js, Express and Prisma so teams could access the right modules while keeping organization data separate.",
+  "Worked on bulk email delivery using Redis, BullMQ and Node.js workers to process campaigns in the background, handle failed-send retries and track recipient engagement.",
+  "Developed campaign updates, subscription access and credit-deduction workflows with Prisma and PostgreSQL to keep related product records consistent.",
+  "Worked on résumé uploads using AWS S3 and the AWS SDK, including signed upload URLs and upload-limit fixes, to support controlled access to candidate documents.",
+  "Integrated OpenAI-powered assessment question generation and refined prompts to support AI-assisted assessments, with API calls and configuration handled in the Node.js backend.",
+  "Built assessment, college-export and multi-location job features with React, TypeScript and Node.js to connect candidate evaluation, reporting and recruitment workflows.",
+  "Connected saved audiences, outreach planning and forecasting with React and Node.js, adding approval and recovery safeguards to keep planning changes tied to authorized decisions.",
+  "Developed organization onboarding and social engagement workflows, and contributed to Zoho webhook integration, using Node.js and REST APIs to connect signup, campaign tasks and external services.",
 ];
 const categoryFor = (p) =>
   [8, 1, 5].includes(p.key)
@@ -112,11 +65,6 @@ export default function App() {
   const systemReduced = useReducedMotion();
   const [motionOverride, setMotionOverride] = useState(null);
   const reduced = !(motionOverride ?? !systemReduced);
-  const timelineRef = useRef(null);
-  const { scrollYProgress: experienceProgress } = useScroll({
-    target: timelineRef,
-    offset: ["start 80%", "end 40%"],
-  });
   useEffect(() => {
     document.documentElement.dataset.motion = reduced ? "off" : "on";
   }, [reduced]);
@@ -338,9 +286,7 @@ export default function App() {
               <div>
                 <p className="eyebrow">WHERE I’VE BEEN BUILDING</p>
                 <h2>
-                  Built with teams.
-                  <br />
-                  <span>Used in the real world.</span>
+                  Experience<span>.</span>
                 </h2>
               </div>
               <p>
@@ -349,67 +295,36 @@ export default function App() {
                 together.
               </p>
             </motion.div>
-            <motion.div className="experience-layout" {...reveal}>
-              <aside className="role-summary">
-                <span className="role-badge">CURRENT ROLE</span>
-                <h3>Fullstack Developer</h3>
-                <p className="company">Ishvara Tech</p>
-                <p>Apr 2025 — Present</p>
-                <p>Bhubaneswar, India</p>
-                <div className="tags">
-                  {[
-                    "React",
-                    "Node.js",
-                    "TypeScript",
-                    "PostgreSQL",
-                    "Prisma",
-                    "MySQL",
-                    "Redis",
-                    "BullMQ",
-                  ].map((t) => (
-                    <span key={t}>{t}</span>
-                  ))}
+            <motion.div className="experience-summary" {...reveal}>
+              <div className="experience-role-line">
+                <div>
+                  <p className="role-badge">CURRENT ROLE</p>
+                  <h3>
+                    Full-stack Developer <span>at Ishvara Tech</span>
+                  </h3>
                 </div>
-              </aside>
-              <div className="product-experience" ref={timelineRef}>
-                <motion.div
-                  className="experience-progress-track"
-                  aria-hidden="true"
-                  style={{ scaleY: reduced ? 1 : experienceProgress }}
-                />
-                {products.map((p, i) => (
-                  <motion.article
-                    className="experience-product"
-                    key={p.name}
-                    {...reveal}
-                    whileHover={reduced ? undefined : { x: 5 }}
-                    transition={{
-                      duration: 0.4,
-                      delay: reduced ? 0 : (i % 3) * 0.06,
-                    }}
-                  >
-                    <span className="timeline-point" />
-                    <p className="small-label">{p.tag}</p>
-                    <h3>{p.name}</h3>
-                    <dl className="experience-story">
-                      <div>
-                        <dt>What I built</dt>
-                        <dd>{p.text}</dd>
-                      </div>
-                      <div>
-                        <dt>The problem it addressed</dt>
-                        <dd>{p.problem}</dd>
-                      </div>
-                    </dl>
-                    <p className="experience-tools-label">Technologies used</p>
-                    <div className="tags">
-                      {p.tools.map((tool) => (
-                        <span key={tool}>{tool}</span>
-                      ))}
-                    </div>
-                  </motion.article>
-                ))}
+                <p>
+                  Apr 2025 — Present
+                  <br />
+                  <span>Bhubaneswar, India</span>
+                </p>
               </div>
+              <ol
+                className="experience-achievements"
+                aria-label="Professional contributions"
+              >
+                {experiencePoints.map((point, i) => (
+                  <motion.li
+                    key={point}
+                    initial={reduced ? false : { opacity: 0, y: 10 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.1 }}
+                    transition={{ duration: 0.3, delay: (i % 3) * 0.04 }}
+                  >
+                    {point}
+                  </motion.li>
+                ))}
+              </ol>
             </motion.div>
             <details className="earlier-role">
               <summary>
@@ -624,6 +539,8 @@ export default function App() {
                     "Git",
                     "Postman",
                     "Vercel",
+                    "AWS S3",
+                    "OpenAI API",
                   ],
                 },
               ].map(({ Icon, title, text, tools }) => (

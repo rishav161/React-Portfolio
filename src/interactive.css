@@ -1332,3 +1332,84 @@ html[data-motion="off"] .preview-tile:hover .preview-window {
     font-size: 0.81rem;
   }
 }
+/* A concise, numbered experience summary with the purpose and stack in each point. */
+.experience-summary {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding-block: 28px 30px;
+}
+.experience-role-line {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 25px;
+  margin-bottom: 26px;
+}
+.experience-role-line .role-badge {
+  margin-bottom: 8px;
+  font-size: 0.6rem;
+}
+.experience-role-line h3 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.experience-role-line h3 span {
+  font-weight: 400;
+  color: var(--muted);
+}
+.experience-role-line > p {
+  font-size: 0.75rem;
+  text-align: right;
+  color: var(--text);
+  line-height: 1.9;
+}
+.experience-role-line > p > span {
+  color: var(--muted);
+}
+.experience-achievements {
+  margin: 0;
+  padding-left: 26px;
+  max-width: 1030px;
+}
+.experience-achievements li {
+  padding: 13px 0 13px 12px;
+  font-size: 0.9rem;
+  line-height: 1.9;
+  color: #4b627b;
+  border-bottom: 1px solid #e9eff6;
+}
+.experience-achievements li:last-child {
+  border-bottom: 0;
+}
+.experience-achievements li::marker {
+  font-family: "Outfit", sans-serif;
+  font-weight: 600;
+  color: var(--blue);
+  font-size: 0.95rem;
+}
+@media (max-width: 760px) {
+  .experience-role-line {
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 17px;
+  }
+  .experience-role-line > p {
+    text-align: left;
+  }
+  .experience-role-line h3 {
+    font-size: 1.15rem;
+  }
+  .experience-role-line h3 span {
+    display: block;
+    margin-top: 4px;
+  }
+  .experience-achievements {
+    padding-left: 22px;
+  }
+  .experience-achievements li {
+    padding: 13px 0 13px 7px;
+    font-size: 0.82rem;
+    line-height: 1.85;
+  }
+}
