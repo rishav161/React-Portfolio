@@ -17,12 +17,16 @@ Run `npm run build` for the production output in `dist/`. Vercel can use the exi
 - Searchable personal projects and animated category filtering.
 - Quick navigation: Ctrl/Cmd+K, or the command button in the header.
 - Light-only cobalt/ink visual identity, responsive mobile navigation, and keyboard focus styles.
-- Experience covering IRMA Engine, Hiremitra, and Campaign Pulse, separate from personal projects.
+- Original SVG developer workbench with floating elements, pointer response, an interface/API switch, and pause control. Respects reduced motion.
+- Experience organized by problem, contribution and tools, with product names omitted.
+- Project notebook with screenshots, overview, tools and source/demo links.
+- Live component playground with color, corner radius, layout, save/reset controls and CSS preview.
+- “Ask Rishav” portfolio guide with suggested questions, project lookup and grounded answers. This is a local, rule-based guide, not a generative AI service. It needs no API key and sends no chat data to a server. Unknown questions direct visitors to contact Rishav.
 - Copy-email action, downloadable existing resume, and the existing EmailJS contact form.
 
 ## Content
 
-The active layout and experience copy live in `src/App.jsx`. Personal projects and course information live in `src/components/data/projects.json` and `certifications.json`. The contact form is in `src/components/Contact.jsx`; styles are in `src/index.css`. The existing resume is under `src/pdf/`.
+The active layout and experience copy live in `src/App.jsx`. Personal projects and course information live in `src/components/data/projects.json` and `certifications.json`. Interactive features are in `DeveloperScene.jsx`, `PortfolioChat.jsx`, `ProjectExplorer.jsx` and `Playground.jsx`; answer matching is in `src/components/data/portfolioAnswers.js`. Styles are in `src/index.css` and `src/interactive.css`. The existing resume is under `src/pdf/`.
 
 The previous section components remain in the repository for reference but are not mounted by the refreshed app.
 
@@ -30,6 +34,8 @@ The previous section components remain in the repository for reference but are n
 
 The production build and browser checks cover desktop/mobile layout, light-only appearance, project filters, search empty states, quick navigation, project shortcuts, image loading, and empty contact-form validation. No real email was sent during testing; delivery still depends on the existing EmailJS service configuration.
 
+Run `node --test tests/portfolioAnswers.test.js` for portfolio guide regression tests. The interactive refresh also checks project notebook tabs, chat known/unknown responses, mobile menu dismissal, keyboard slider input, playground reset, and horizontal overflow at 375px.
+
 ## Design references
 
-Typography and motion references: Dennis Snellenberg (https://www.dennissnellenberg.com/), Rauno Freiberg (https://rauno.me/), and Brittany Chiang (https://brittanychiang.com/). Layout and code are original to this portfolio update.
+Inspiration: Josh Comeau (https://www.joshwcomeau.com/) for playful interaction, Emil Kowalski (https://emilkowal.ski/) for interface craft, and askJun (https://askjun.org/) for conversational portfolio discovery. The workbench illustration, layout and code are original; no reference artwork was copied.
