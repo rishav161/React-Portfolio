@@ -54,3 +54,18 @@ test("supports resume, contact and skill navigation", () => {
   );
   assert.equal(answerPortfolio("Your tech stack?", projects).href, "#skills");
 });
+
+test("technical experience questions do not get mistaken for contact requests", () => {
+  assert.match(
+    answerPortfolio("Tell me about bulk email campaigns", projects).text,
+    /BullMQ/,
+  );
+  assert.match(
+    answerPortfolio("Did you work on RBAC?", projects).text,
+    /role-based permissions/,
+  );
+  assert.match(
+    answerPortfolio("How have you used Prisma?", projects).text,
+    /SQL-backed/,
+  );
+});
