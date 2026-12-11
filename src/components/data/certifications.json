@@ -9,11 +9,10 @@
   },
   {
     "id": 2,
-    "title": "SQL, MYSQL, POSTGRESQL",
+    "title": "SQL, MySQL & PostgreSQL",
     "issuer": "Udemy",
     "date": "2023",
     "url": "https://www.udemy.com/certificate/UC-a6c045d3-1c54-42d7-99eb-8287cc83f8c8/",
-    "description": "Deep dive into JavaScript fundamentals, ES6+, async programming, and modern JavaScript patterns"
+    "description": "Coursework in SQL and relational databases with MySQL and PostgreSQL."
   }
-
 ]
